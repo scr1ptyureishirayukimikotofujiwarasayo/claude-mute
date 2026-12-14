@@ -2,11 +2,13 @@
 
 ## Mode Selection Guide
 
-- **`/mute lite`** — Keep normal grammar, strip filler, greetings, hedging, and CoT rehearsal. Best for team-readable answers or nuanced explanations.
-- **`/mute`** *(default)* — Telegraphic fragments + Chain-of-Draft CoT (≤5–8 words/step). Best daily driver for coding and debugging.
-- **`/mute ultra`** — Symbolic fragments (`->`, `!=`, `✓/✗`) + Tier-0 direct output. Best for rapid iteration and high-volume agent loops.
-- **`/mute code`** — Code/diff/command only with at most a 1-line note. Zero prose in CoT or output.
-- **`/unmute`** — Restore normal verbosity.
+Each mode has an `on`/`off` toggle. Enabling a mode switches off any previously active mode; disabling the active mode restores normal verbosity.
+
+- **`lite`** (`/mute lite on` | `/mute lite off`) — Keep normal grammar, strip filler, greetings, hedging, and CoT rehearsal. Best for team-readable answers or nuanced explanations.
+- **`mute`** *(default)* (`/mute on` | `/mute off`, or `/mute mute on|off`) — Telegraphic fragments + Chain-of-Draft CoT (≤5–8 words/step). Best daily driver for coding and debugging.
+- **`ultra`** (`/mute ultra on` | `/mute ultra off`) — Symbolic fragments (`->`, `!=`, `✓/✗`) + Tier-0 direct output. Best for rapid iteration and high-volume agent loops.
+- **`code`** (`/mute code on` | `/mute code off`) — Code/diff/command only with at most a 1-line note. Zero prose in CoT or output.
+- **Global off** (`/unmute` or `stop mute`) — Turn off whichever mode is currently active and restore normal verbosity.
 
 ---
 

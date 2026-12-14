@@ -38,8 +38,12 @@ cp -r "/home/scr1pt/Desktop/claude mute" ~/.pi/agent/skills/claude-mute
 Invoke directly or let the model auto-load when asked to cut verbosity/tokens:
 
 - `/skill:claude-mute` (Pi) or `/claude-mute` (Claude Code)
-- Switch modes anytime: `/mute lite`, `/mute`, `/mute ultra`, `/mute code`
-- Disable: `/unmute` or `stop mute`
+- Toggle any mode `on` or `off`:
+  - `/mute lite on` / `/mute lite off`
+  - `/mute on` / `/mute off` (or `/mute mute on` / `/mute mute off`)
+  - `/mute ultra on` / `/mute ultra off`
+  - `/mute code on` / `/mute code off`
+- Global disable: `/unmute` or `stop mute`
 
 ## Recommended Companion Env Vars (Hard CoT Cap)
 
