@@ -1,68 +1,22 @@
 # claude-mute
 
-An Agent Skill (compatible with Claude Code, Pi, Cursor, and Codex) named after **Claude from GTA III**—the iconic mute protagonist who never utters a wasted word and simply executes the job. Suppresses verbose LLM output **and** compresses internal Chain-of-Thought (CoT) reasoning tokens by 60–80% while keeping full technical accuracy.
-
-Inspired by `caveman`-style telegraphic output compression and GTA III's silent-protagonist ethos, extended with Chain-of-Draft (CoD) thinking rules, anti-rehearsal constraints, effort-tier routing, and client thinking-budget settings.
-
-## Structure
-
-```text
-claude mute/
-├── SKILL.md                         # Compact core skill (~500 tokens when loaded)
-├── README.md                        # Install & usage guide
-├── references/
-│   ├── cot-compression.md           # CoD notation, waste patterns, API/CLI caps
-│   └── modes-and-examples.md        # Before/after CoT + output examples per mode
-└── scripts/
-    └── token_bench.py               # Dependency-free token & cost savings estimator
-```
+A single aggressive token-saving mode for Agent Skills. It minimizes visible output and reasoning while preserving technical accuracy.
 
 ## Install
 
-Use the portable directory name `claude-mute` when installing into a skills directory:
-
-### Claude Code
-```bash
+```sh
 mkdir -p ~/.claude/skills
 cp -r "/home/scr1pt/Desktop/claude mute" ~/.claude/skills/claude-mute
 ```
 
-### Pi / Agent Skills (`~/.agents/skills` or `~/.pi/agent/skills`)
-```bash
-mkdir -p ~/.pi/agent/skills
-cp -r "/home/scr1pt/Desktop/claude mute" ~/.pi/agent/skills/claude-mute
-```
+For Pi or other Agent Skills clients, copy the directory to `~/.agents/skills/claude-mute` or the client's skills directory.
 
 ## Usage
 
-Invoke directly or let the model auto-load when asked to cut verbosity/tokens:
+Load `claude-mute` to enable it.
 
-- `/skill:claude-mute` (Pi) or `/claude-mute` (Claude Code)
-- Toggle any mode `on` or `off`:
-  - `/mute lite on` / `/mute lite off`
-  - `/mute on` / `/mute off` (or `/mute mute on` / `/mute mute off`)
-  - `/mute ultra on` / `/mute ultra off`
-  - `/mute code on` / `/mute code off`
-- Global disable: `/unmute` or `stop mute`
+- `/mute` — toggle.
+- `/mute on` — enable.
+- `/mute off`, `/unmute`, or `stop mute` — disable.
 
-## Recommended Companion Env Vars (Hard CoT Cap)
-
-Pair the behavioral CoT compression in `SKILL.md` with hard client/API caps:
-
-```bash
-# Claude Code
-export CLAUDE_CODE_EFFORT_LEVEL=low
-export MAX_THINKING_TOKENS=1024
-
-# Pi
-pi --thinking minimal
-```
-
-## Benchmark
-
-Run the included estimator on the built-in sample or a custom JSON transcript:
-
-```bash
-python3 scripts/token_bench.py
-python3 scripts/token_bench.py --price 15.0 --json
-```
+Coding responses contain only code, diffs, or commands unless a short note is essential. Other responses use the fewest words possible. Security/data-loss warnings and explicit requests for detail use normal prose.
